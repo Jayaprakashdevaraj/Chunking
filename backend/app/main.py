@@ -5,6 +5,9 @@ from . import auth, crud, schemas, db
 from .ingestion import router as ingestion_router
 from .search import router as search_router
 from .rag import router as rag_router
+from .orchestrator import router as orchestrator_router
+from .analytics import router as analytics_router
+from .governance import router as governance_router
 
 app = FastAPI(title="Enterprise Chunking - Auth (Phase 1)")
 
@@ -52,3 +55,6 @@ async def refresh(token: schemas.RefreshToken):
 app.include_router(ingestion_router, prefix="/api/ingestion")
 app.include_router(search_router, prefix="/api/search")
 app.include_router(rag_router, prefix="/api/rag")
+app.include_router(orchestrator_router, prefix="/api/orchestrator")
+app.include_router(analytics_router, prefix="/api/analytics")
+app.include_router(governance_router, prefix="/api/governance")
