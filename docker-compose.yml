@@ -1,0 +1,38 @@
+version: '3.8'
+services:
+  backend:
+    build: ./backend
+    ports:
+      - 8000:8000
+    environment:
+      - MONGODB_URL=mongodb://mongo:27017
+      - MONGODB_NAME=enterprise_chunking
+      - SECRET_KEY=change_me
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:6.0
+    volumes:
+      - mongo-data:/data/db
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "15672:15672"
+      - "5672:5672"
+
+  worker:
+    build: ./backend
+    command: celery -A celery_worker.celery worker --loglevel=info
+    depends_on:
+      - rabbitmq
+      - mongo
+
+  frontend:
+    build: ./frontend
+    ports:
+      - 3000:5173
+
+volumes:
+  mongo-data:
